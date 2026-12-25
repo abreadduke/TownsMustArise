@@ -1,6 +1,5 @@
 package townsmustarise;
 
-import com.moulberry.axiom.AxiomClient;
 import com.moulberry.axiom.clipboard.Placement;
 import com.moulberry.axiom.clipboard.Selection;
 import com.moulberry.axiom.clipboard.SelectionHistoryElement;
@@ -62,6 +61,18 @@ public final class Editor {
     private static int selectedBuilder=-1;
     static String tr(String key){return I18n.get(key);}
     public static boolean isDrawing(){return active;}
+    public static boolean sketchSession(){
+        var mc=Minecraft.getInstance();
+        return active && world==mc.level && mc.player!=null && mc.gameMode!=null
+            && mc.gameMode.getPlayerMode()==GameType.SPECTATOR;
+    }
+    public static boolean sketchPermissions(EnumSet<AxiomPermission> permissions){
+        if(!sketchSession()) return false;
+        for(int i=0;i<ToolManager.getTools().size();i++){
+            if(allowed(i) && permissions.equals(ToolManager.getToolByIndex(i).requiredPermissions())) return true;
+        }
+        return false;
+    }
     public static boolean allowed(int index){
         var value=ToolManager.getToolByIndex(index);
         return index==tool || value!=null && draftTools.contains(value.getClass().getSimpleName());
@@ -75,12 +86,8 @@ public final class Editor {
         if(active || waiting || mc.player==null || mc.level==null) return;
         if(!available){tell(tr("tma.sketch.requires_axiom"));return;}
         if(EditorUI.isEnabled()){tell(tr("tma.sketch.close_axiom"));return;}
-        if(mc.gameMode==null || !AxiomClient.isAxiomActive(mc.gameMode.getPlayerMode())
-            || !AxiomClient.hasPermission(AxiomPermission.EDITOR_USE)
-            || !AxiomClient.hasPermission(AxiomPermission.PLAYER_GAMEMODE_SPECTATOR)
-            || !AxiomClient.hasPermissions(ToolManager.getToolByIndex(tool).requiredPermissions())){
-            tell(tr("tma.sketch.permissions"));return;
-        }
+        // The server checks the town rank and switches to spectator before replying.
+        if(mc.gameMode==null) return;
         if(Placement.INSTANCE.isPlacing()){tell(tr("tma.sketch.finish_placement"));return;}
         world=mc.level;
         request(1);
@@ -153,7 +160,6 @@ public final class Editor {
         if(code==1 || code==5){
             builders.clear(); builders.putAll(packet.builders());
             selectedBuilder=builders.size()==1?builders.keySet().iterator().next():-1;
-            waiting=false;
         }
         if(code==3) status=tr("tma.order.rejected");
     }

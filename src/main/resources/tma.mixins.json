@@ -1,6 +1,6 @@
 {
   "required":true,"package":"townsmustarise.mixin","compatibilityLevel":"JAVA_21",
   "mixins":["Boundary","OrderBounds","Dimensions","AutomaticBuilder","BuilderStorage","Warehouse","RecipeStock"],
-  "client":["MiningGuard","RegionGuard","DispatchGuard","PacketGuard","ToolGuard","SelectionGuard","PreviewGuard","BlockEntityPreview","SodiumPreview","VanillaPreview","Panel"],
+  "client":["MiningGuard","RegionGuard","DispatchGuard","PacketGuard","ToolGuard","SelectionGuard","PreviewGuard","BlockEntityPreview","SodiumPreview","VanillaPreview","Panel","SketchAccess"],
   "injectors":{"defaultRequire":1}
 }
