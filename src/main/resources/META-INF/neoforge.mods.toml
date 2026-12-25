@@ -4,7 +4,7 @@ license="MIT"
 [[mods]]
 modId="towns_must_arise"
 authors="a bread duke"
-version="1.1.0"
+version="1.2.0"
 displayName="Towns Must Arise"
 description="Blueprints and builder orders for Towntopia towns."
 logoFile="icon.png"
