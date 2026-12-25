@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="towns_must_arise"
+authors="a bread duke"
+version="0.3.2"
+displayName="Towns Must Arise"
+description='Blueprints and builder orders for Towntopia towns.'
+[[dependencies.towns_must_arise]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.towns_must_arise]]
+modId="towntopia"
+type="required"
+versionRange="[0.1.5]"
+ordering="AFTER"
+side="BOTH"
+[[mixins]]
+config="tma.mixins.json"
