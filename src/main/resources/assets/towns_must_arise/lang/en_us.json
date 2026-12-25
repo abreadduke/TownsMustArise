@@ -35,7 +35,7 @@
   "tma.server.io": "Could not write blueprint: %s",
   "tma.server.closed": "Sketch closed: your player state or town access changed.",
   "tma.server.missing": "Towntopia found no active town here.",
-  "tma.server.owner": "Only the town owner can start a sketch.",
+  "tma.server.owner": "Only the town owner or an officer can start a sketch.",
   "tma.server.dismount": "Leave your bed or dismount first.",
   "tma.server.mode": "The server did not allow spectator mode.",
   "tma.tool.redo": "Redo"

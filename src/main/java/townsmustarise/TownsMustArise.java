@@ -107,7 +107,7 @@ public final class TownsMustArise {
             var registry=VillageManagerRegistry.get(p.serverLevel().getServer());
             var town=registry.get(session.town());
             if(!p.isAlive() || !p.isSpectator() || !session.dimension().equals(p.level().dimension())
-                || town==null || registry.isVillageInactive(session.town()) || !town.claim().isOwner(p.getUUID())){
+                || town==null || registry.isVillageInactive(session.town()) || !canEdit(town,p)){
                 end(p);
                 answer(p,0,"tma.server.closed");
             }
@@ -124,7 +124,7 @@ public final class TownsMustArise {
             if(sessions.containsKey(p)){answer(p,1,"");return;}
             var town=registry.findVillageAt(level,p.blockPosition());
             if(town==null){answer(p,0,"tma.server.missing");return;}
-            if(!town.claim().isOwner(p.getUUID())){answer(p,0,"tma.server.owner");return;}
+            if(!canEdit(town,p)){answer(p,0,"tma.server.owner");return;}
             if(!p.isAlive() || p.isPassenger() || p.isSleeping()){
                 answer(p,0,"tma.server.dismount");return;
             }
@@ -151,7 +151,7 @@ public final class TownsMustArise {
         var session=sessions.get(p);
         var v=session==null?null:registry.get(session.town());
         if(v==null || v.getLevel()!=level || !session.dimension().equals(level.dimension()) || !p.isAlive() || !p.isSpectator()
-            || registry.isVillageInactive(session.town()) || !v.claim().isOwner(p.getUUID())){
+            || registry.isVillageInactive(session.town()) || !canEdit(v,p)){
             end(p);answer(p,0,"tma.server.town");return;
         }
         if(draft.action()==4){
@@ -221,6 +221,13 @@ public final class TownsMustArise {
         }catch(java.io.IOException ex){answer(p,3,"tma.server.io",ex.getMessage());}
     }
 
+    private static boolean canEdit(VillageManager town, ServerPlayer p){
+        return switch(town.claim().rankOf(p.getUUID())){
+            case OWNER, OFFICER -> true;
+            default -> false;
+        };
+    }
+
     private static NpcEntity builder(VillageManager town, ServerPlayer p, int id){
         if(town==null || id<0) return null;
         for(var model:town.getVillagers()){
@@ -253,7 +260,7 @@ public final class TownsMustArise {
         var registry=VillageManagerRegistry.get(p.serverLevel().getServer());
         var town=registry.get(dispatch.town());
         if(town==null || town.getLevel()!=p.serverLevel() || !p.isAlive() || registry.isVillageInactive(dispatch.town())
-            || !town.claim().isOwner(p.getUUID()) || dispatch.expires()<p.serverLevel().getGameTime()) return null;
+            || !canEdit(town,p) || dispatch.expires()<p.serverLevel().getGameTime()) return null;
         var npc=builder(town,p,dispatch.entityId());
         return npc!=null && npc.getUUID().equals(dispatch.npc())?new BuildOrders.Target(npc,town):null;
     }
