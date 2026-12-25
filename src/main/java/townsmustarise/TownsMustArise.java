@@ -184,10 +184,10 @@ public final class TownsMustArise {
                     answer(p,3,"tma.server.remove",pos.toShortString()); return;
                 }
             }
-            // Towntopia schedules CLEAR before PLACE for occupied blueprint cells.
+            // The blueprint palette preserves the full state, including orientation.
             if(!state.is(Blocks.AIR) && (state.isAir()
                 || !(state.getBlock().asItem() instanceof BlockItem item) || item.getBlock()!=state.getBlock()
-                || !state.equals(state.getBlock().defaultBlockState()) || state.hasBlockEntity() || state.getBlock() instanceof GameMasterBlock)){
+                || state.hasBlockEntity() || state.getBlock() instanceof GameMasterBlock)){
                 answer(p,3,"tma.server.space",pos.toShortString()); return;
             }
             min=new BlockPos(Math.min(min.getX(),pos.getX()),Math.min(min.getY(),pos.getY()),Math.min(min.getZ(),pos.getZ()));
