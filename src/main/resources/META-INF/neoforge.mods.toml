@@ -6,7 +6,8 @@ modId="towns_must_arise"
 authors="a bread duke"
 version="0.3.2"
 displayName="Towns Must Arise"
-description='Blueprints and builder orders for Towntopia towns.'
+description="Blueprints and builder orders for Towntopia towns."
+logoFile="icon.png"
 [[dependencies.towns_must_arise]]
 modId="neoforge"
 type="required"
